@@ -1,0 +1,4 @@
+// Recorre todas las poses de todos los golpes/personajes buscando fotogramas inválidos
+import {World} from '../src/world.js';import {AI} from '../src/ai.js';import {pose} from '../src/anim.js';import {ELEMENTS} from '../src/data.js';
+let n=0,sa=[0,0,0,0];for(let g=0;g<100;g++){const w=new World(g%10,(g/10|0));w.f.forEach(f=>f.sup=3000);const A=[new AI(w,0,.9),new AI(w,1,.7)];for(let i=0;i<5000;i++){w.step(A[0].tick(),A[1].tick());for(const e of w.events)if(e.type=='super')sa[e.d.lv]++;w.events=[];if(i%600==0)w.f.forEach(f=>f.sup=3000);for(const f of w.f){const p=pose(f,w,i/60);n++;if(!Number.isInteger(p.p)||p.p<0||p.p>19||![p.rot,p.yaw,p.lean,p.sx,p.sy,p.ox,p.oy].every(Number.isFinite))throw Error(f.state+' '+f.t+' '+f.move?.id+JSON.stringify(p))}if(w.phase=='over'&&w.pt>200)break}}
+console.log('ok',n,'poses; súper artes',sa.slice(1));
